@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS 系統 - 完整架構版</title>
+    <link rel="stylesheet" href="CSS/main.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="map-area">
+            <div class="table-card" id="t-1" onclick="handleTableClick(event, 't-1', '01 桌')" ondragover="allowDrop(event)" ondrop="dropOnTable(event, 't-1')"><span class="table-label">01 桌</span><div class="table-icons" id="icons-t-1"></div></div>
+            <div class="table-card" id="t-2" onclick="handleTableClick(event, 't-2', '02 桌')" ondragover="allowDrop(event)" ondrop="dropOnTable(event, 't-2')"><span class="table-label">02 桌</span><div class="table-icons" id="icons-t-2"></div></div>
+            <div class="table-card" id="t-3" onclick="handleTableClick(event, 't-3', '03 桌')" ondragover="allowDrop(event)" ondrop="dropOnTable(event, 't-3')"><span class="table-label">03 桌</span><div class="table-icons" id="icons-t-3"></div></div>
+            <div class="table-card" id="t-9" onclick="handleTableClick(event, 't-9', '09 桌')" ondragover="allowDrop(event)" ondrop="dropOnTable(event, 't-9')"><span class="table-label">09 桌</span><div class="table-icons" id="icons-t-9"></div></div>
+            <div class="table-card" id="t-8" onclick="handleTableClick(event, 't-8', '08 桌')" ondragover="allowDrop(event)" ondrop="dropOnTable(event, 't-8')"><span class="table-label">08 桌</span><div class="table-icons" id="icons-t-8"></div></div>
+            <div class="table-card" id="t-7" onclick="handleTableClick(event, 't-7', '07 桌')" ondragover="allowDrop(event)" ondrop="dropOnTable(event, 't-7')"><span class="table-label">07 桌</span><div class="table-icons" id="icons-t-7"></div></div>
+            <div class="table-card" id="t-6" onclick="handleTableClick(event, 't-6', '06 桌')" ondragover="allowDrop(event)" ondrop="dropOnTable(event, 't-6')"><span class="table-label">06 桌</span><div class="table-icons" id="icons-t-6"></div></div>
+            <div class="table-card vertical-card" id="t-5" onclick="handleTableClick(event, 't-5', '05 桌')" ondragover="allowDrop(event)" ondrop="dropOnTable(event, 't-5')"><span class="table-label">05 桌</span><div class="table-icons" id="icons-t-5"></div></div>
+            
+            <div class="bar-container">
+                <div class="bar-table" id="bar-1" onclick="handleTableClick(event, 'bar-1', '吧檯1')" ondragover="allowDrop(event)" ondrop="dropOnTable(event, 'bar-1')">B1 <div class="bar-icons" id="icons-bar-1"></div></div>
+                <div class="bar-table" id="bar-2" onclick="handleTableClick(event, 'bar-2', '吧檯2')" ondragover="allowDrop(event)" ondrop="dropOnTable(event, 'bar-2')">B2 <div class="bar-icons" id="icons-bar-2"></div></div>
+                <div class="bar-table" id="bar-3" onclick="handleTableClick(event, 'bar-3', '吧檯3')" ondragover="allowDrop(event)" ondrop="dropOnTable(event, 'bar-3')">B3 <div class="bar-icons" id="icons-bar-3"></div></div>
+                <div class="bar-table" id="bar-4" onclick="handleTableClick(event, 'bar-4', '吧檯4')" ondragover="allowDrop(event)" ondrop="dropOnTable(event, 'bar-4')">B4 <div class="bar-icons" id="icons-bar-4"></div></div>
+                <div class="bar-table" id="bar-5" onclick="handleTableClick(event, 'bar-5', '吧檯5')" ondragover="allowDrop(event)" ondrop="dropOnTable(event, 'bar-5')">B5 <div class="bar-icons" id="icons-bar-5"></div></div>
+                <div class="bar-table" id="bar-6" onclick="handleTableClick(event, 'bar-6', '吧檯6')" ondragover="allowDrop(event)" ondrop="dropOnTable(event, 'bar-6')">B6 <div class="bar-icons" id="icons-bar-6"></div></div>
+                <div class="bar-table" id="bar-7" onclick="handleTableClick(event, 'bar-7', '吧檯7')" ondragover="allowDrop(event)" ondrop="dropOnTable(event, 'bar-7')">B7 <div class="bar-icons" id="icons-bar-7"></div></div>
+                <div class="bar-table" id="bar-8" onclick="handleTableClick(event, 'bar-8', '吧檯8')" ondragover="allowDrop(event)" ondrop="dropOnTable(event, 'bar-8')">B8 <div class="bar-icons" id="icons-bar-8"></div></div>
+            </div>
+            
+            <div class="table-card vertical-card" id="t-10" onclick="handleTableClick(event, 't-10', '10 桌')" ondragover="allowDrop(event)" ondrop="dropOnTable(event, 't-10')"><span class="table-label">10 桌</span><div class="table-icons" id="icons-t-10"></div></div>
+        </div>
+
+        <div class="sidebar">
+            <div class="sidebar-top">
+                <button class="side-btn side-btn-light" onclick="openReservationModal()">訂位</button>
+                <button class="side-btn side-btn-light" onclick="createTakeoutOrder()">外帶</button>
+            </div>
+            <div class="sidebar-bottom">
+                <button class="side-btn side-btn-light" id="btn-accounting" ondragover="allowDrop(event)" ondrop="dropOnSidebar(event, 'accounting')">入帳</button>
+                <button class="side-btn side-btn-light" id="btn-delete" ondragover="allowDrop(event)" ondrop="dropOnSidebar(event, 'trash')">刪除</button>
+                <button class="side-btn" onclick="openSettingsPage()">設定</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="bubble-overlay" id="bubbleOverlay">
+        <div class="bubble-box" id="bubbleBox">
+            <div class="bubble-header">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span id="bubbleTitle">XX 桌</span>
+                    <div id="bubbleHeaderIcons" class="table-icons" style="margin-top:0;"></div>
+                </div>
+                <button class="btn-add-order" onclick="openOrderingPageFromBubble()">新增訂單</button>
+            </div>
+            <div class="bubble-body">
+                <div style="font-size:12px; color:#666; margin-bottom:10px; text-align:center;">
+                    (提示：點一下預覽，點原單進入，灰色可拖曳合併)
+                </div>
+                <div id="bubbleList"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="ordering-page" id="orderingPage">
+        <div class="order-left-panel">
+            <div class="order-info-header">
+                <div class="header-left">
+                    <button class="btn-back" onclick="closeOrderingPage()">❮ 返回</button>
+                    <h2 id="orderPageTitle">01 桌</h2>
+                </div>
+                <div class="header-right">
+                    <span class="timer-display" id="orderTimer">00:00</span>
+                </div>
+            </div>
+            <div class="customer-info-section">
+                <input type="text" id="customerName" placeholder="顧客姓名" onchange="updateCustomerInfo()">
+                <input type="tel" id="customerPhone" placeholder="連絡電話" onchange="updateCustomerInfo()">
+            </div>
+            <div class="view-toggle-container">
+                <button class="btn-toggle-view" id="toggleViewBtn" onclick="toggleOrderView()">切換：合併顯示</button>
+            </div>
+            <div class="order-items-container" id="orderPageList"></div>
+            <div class="order-actions-footer">
+                <div class="total-amount-display" id="totalAmountDisplay">總計：$0</div>
+                <button class="btn-submit-order" id="btnSubmitOrder" onclick="submitOrder()">出單</button>
+            </div>
+        </div>
+        <div class="order-right-panel">
+            <div class="category-tabs"></div>
+            <div class="products-grid" id="productGrid"></div>
+            <div class="checkout-slider-container" id="checkoutSliderContainer">
+                <div class="checkout-slider-track">
+                    <span class="slider-text">▶ 右滑全額 / 雙擊詳細</span>
+                    <div class="checkout-slider-knob" id="checkoutKnob">>></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="option-modal-overlay" id="itemActionModal" style="display: none;">
+        <div class="item-action-box">
+            <h3>請選擇操作</h3>
+            <div id="itemActionName" style="margin-bottom: 20px; font-weight: bold;"></div>
+            <div class="item-action-buttons">
+                <button class="action-btn delete" onclick="confirmItemAction('delete')">刪除 / 恢復</button>
+                <button class="action-btn comp" onclick="confirmItemAction('comp')">招待 (免費)</button>
+            </div>
+            <button class="btn-close-action" onclick="closeItemActionModal()">取消</button>
+        </div>
+    </div>
+
+    <div class="option-modal-overlay" id="checkoutModal" style="display: none;">
+        <div class="checkout-modal-box">
+            <div class="checkout-header">
+                <h3>進階結帳選項</h3>
+                <button class="btn-close-option" onclick="closeCheckoutModal()">✕</button>
+            </div>
+            <div class="checkout-body">
+                <div class="checkout-items-section">
+                    <h4>選擇結帳品項 (拆單)</h4>
+                    <div id="checkoutItemsList" class="checkout-items-list"></div>
+                </div>
+                <div class="checkout-calc-section">
+                    <div class="calc-row"><span>小計：</span><span id="checkoutSubtotal">$0</span></div>
+                    <div class="calc-row"><span>折扣 (%)：</span><input type="number" id="checkoutDiscount" value="100" min="0" max="100" oninput="updateCheckoutTotal()"></div>
+                    <div class="calc-row"><span>折讓 (減免)：</span><input type="number" id="checkoutAllowance" value="0" min="0" oninput="updateCheckoutTotal()"></div>
+                    <hr>
+                    <div class="calc-row total"><span>應收金額：</span><span id="checkoutFinalTotal" style="color: #ed7d31; font-size: 24px;">$0</span></div>
+                    <button class="btn-confirm-checkout" onclick="confirmCheckoutPayment()">確認結帳</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="option-modal-overlay" id="optionModal" style="display: none;">
+        <div class="option-modal-box">
+            <div class="option-header">
+                <h3 id="optionItemName">餐點名稱</h3>
+                <button class="btn-close-option" onclick="closeOptionModal()">✕</button>
+            </div>
+            <div class="option-body" id="optionContainer"></div>
+            <div class="option-footer">
+                <div id="optionSummary" style="margin-bottom: 10px; color: #666; font-size: 14px;"></div>
+                <button class="btn-confirm-option" onclick="confirmOption()">確認加入</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="option-modal-overlay" id="ownerLoginModal" style="display: none;">
+        <div class="item-action-box" style="width: 350px;">
+            <h3>🔐 管理員驗證</h3>
+            <p id="ownerLoginHint" style="color:#666; font-size:14px; margin-bottom:15px;">請選擇帳號並輸入密碼</p>
+            <div class="owner-selector" id="ownerSelector"></div>
+            <input type="password" id="ownerPasswordInput" placeholder="請輸入密碼" class="option-custom-input" style="text-align:center; margin-top:15px;">
+            <div class="item-action-buttons" style="margin-top:20px;">
+                <button class="action-btn" onclick="document.getElementById('ownerLoginModal').style.display='none'" style="background:#eee; color:#666;">取消</button>
+                <button class="action-btn" onclick="submitOwnerLogin()" style="background:#4361ee; color:white;">確認</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="settings-page" id="settingsPage" style="display: none;">
+        <div class="settings-header">
+            <h2>系統功能</h2>
+            <button class="btn-close-settings" onclick="closeSettingsPage()">關閉</button>
+        </div>
+        
+        <div class="settings-menu-view" id="settingsMenuView">
+            <button class="settings-menu-btn" onclick="enterSettingsTab('today')"><span style="font-size:30px;">📅</span> 今日訂單</button>
+            <button class="settings-menu-btn" onclick="enterSettingsTab('report')"><span style="font-size:30px;">📊</span> 營業報表</button>
+            <button class="settings-menu-btn" onclick="enterSettingsTab('trash')"><span style="font-size:30px;">🗑️</span> 垃圾桶</button>
+            
+            <button class="settings-menu-btn" onclick="openOwnerLogin('cost')"><span style="font-size:30px;">💰</span> 成本</button>
+            <button class="settings-menu-btn" onclick="openOwnerLogin('finance')"><span style="font-size:30px;">🔑</span> 財務與權限</button>
+            
+            <button class="settings-menu-btn" onclick="openAttendanceView()"><span style="font-size:30px;">⏰</span> 打卡系統</button>
+            
+            <button class="settings-menu-btn" onclick="openOwnerLogin('shelf')"><span style="font-size:30px;">📦</span> 商品上架</button>
+            
+            <button class="settings-menu-btn" onclick="alert('功能開發中：歷史銷量')"><span style="font-size:30px;">📈</span> 歷史銷量</button>
+            
+            <button class="settings-menu-btn" onclick="enterSettingsTab('system')"><span style="font-size:30px;">⚙️</span> 系統設定</button>
+        </div>
+
+        <div class="settings-detail-view" id="todayOrderView" style="display: none;">
+            <div class="settings-nav-simple">
+                <button class="btn-back-settings" onclick="backToSettingsMenu()">❮ 返回設定選單</button>
+                <span id="settingsViewTitle" style="font-size: 18px; font-weight: bold; margin-left: 15px;">今日訂單 (已入帳)</span>
+            </div>
+            <div class="settings-content">
+                <div id="accountingList" class="settings-list-body"></div>
+            </div>
+        </div>
+
+        <div class="settings-detail-view" id="settingsDetailView" style="display: none;">
+            <div class="settings-nav">
+                <button class="btn-back-settings" onclick="backToSettingsMenu()">❮ 選單</button>
+                <button class="nav-tab" id="nav-report" onclick="switchSettingsTab('report')">營業報表</button>
+            </div>
+            <div class="settings-content">
+                <div id="tab-report" class="tab-content"></div>
+            </div>
+        </div>
+
+        <div class="settings-detail-view" id="productShelfView" style="display: none;">
+            <div class="settings-nav-simple">
+                <button class="btn-back-settings" onclick="backToSettingsMenu()">❮ 返回設定選單</button>
+                <span style="font-size: 18px; font-weight: bold; margin-left: 15px;">商品上架管理</span>
+            </div>
+            <div class="settings-content">
+                <button class="btn-action-small" onclick="alert('新增功能即將實作')" style="margin-bottom:10px;">+ 新增商品</button>
+                <div id="shelfList"></div>
+            </div>
+        </div>
+
+        <div class="settings-detail-view" id="financeView" style="display: none;">
+            <div class="settings-nav-simple">
+                <button class="btn-back-settings" onclick="backToSettingsMenu()">❮ 返回</button>
+                <span id="financeTitle" style="font-size: 18px; font-weight: bold; margin-left: 15px;">財務儀表板</span>
+            </div>
+            <div class="settings-content" id="financeContent"></div>
+        </div>
+
+        <div class="settings-detail-view" id="costView" style="display: none;">
+            <div class="settings-nav-simple">
+                <button class="btn-back-settings" onclick="backToSettingsMenu()">❮ 返回</button>
+                <span style="font-size: 18px; font-weight: bold; margin-left: 15px;">商品成本設定</span>
+            </div>
+            <div class="settings-content">
+                <div class="cost-list-header">
+                    <span>品項名稱</span>
+                    <span style="text-align:right;">目前成本 ($)</span>
+                </div>
+                <div id="costListContainer"></div>
+            </div>
+        </div>
+
+        <div class="settings-detail-view" id="systemSettingsView" style="display: none;">
+            <div class="settings-nav-simple">
+                <button class="btn-back-settings" onclick="backToSettingsMenu()">❮ 返回設定選單</button>
+                <span style="font-size: 18px; font-weight: bold; margin-left: 15px;">系統設定 (修改密碼)</span>
+            </div>
+            <div class="settings-content" id="systemSettingsContent"></div>
+        </div>
+    </div>
+
+    <div id="attendanceView" class="attendance-view" style="display:none;"></div>
+
+    <script type="module" src="JS/main.js"></script>
+    
+</body>
+</html>

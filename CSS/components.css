@@ -1,0 +1,67 @@
+/* CSS/components.css */
+
+/* --- 桌子卡片 --- */
+.table-card { 
+    background-color: #000000; color: white; border-radius: 8px; 
+    display: flex; flex-direction: column; justify-content: center; align-items: center; 
+    cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.3); 
+    transition: all 0.2s; position: relative; border: 3px solid #333; height: 100%; 
+}
+.table-card:hover { transform: scale(1.02); }
+.table-card.status-red { background-color: #7f0000 !important; border-color: #ff3333 !important; box-shadow: 0 0 15px rgba(255, 0, 0, 0.6); }
+.table-card.status-gray { background-color: #444444 !important; border-color: #999999 !important; }
+.table-card.status-blue { background-color: #003366 !important; border-color: #42a5f5 !important; }
+.table-card.drag-over { background-color: #222 !important; }
+.table-label { font-size: 28px; font-weight: bold; margin-bottom: 10px; }
+
+/* 吧台桌子 */
+.bar-table { 
+    background-color: #000000; color: white; border-radius: 4px; height: 100%; 
+    display: flex; justify-content: center; align-items: center; 
+    font-size: 16px; cursor: pointer; border: 2px solid #333; 
+}
+.bar-table.status-red { background-color: #7f0000 !important; border-color: #ff3333 !important; }
+.bar-table.status-gray { background-color: #444444 !important; border-color: #999999 !important; }
+.bar-table.status-blue { background-color: #003366 !important; border-color: #42a5f5 !important; }
+.bar-table.drag-over { background-color: #222 !important; }
+
+/* --- 訂單圖示 (Icons) --- */
+.table-icons { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; min-height: 45px; }
+.bar-icons { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; margin-left: 10px; min-height: 45px; }
+.order-icon { 
+    width: 45px; height: 55px; border-radius: 4px; position: relative; 
+    box-shadow: 1px 2px 5px rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; 
+    font-size: 22px; font-weight: bold; color: white; text-shadow: 0 1px 2px rgba(0,0,0,0.8); 
+    transition: transform 0.1s; flex-shrink: 0; 
+}
+.order-icon.draft { background-color: #d32f2f; border: 2px solid #ff6659; animation: blink 2s infinite; cursor: pointer; }
+.order-icon.submitted { background-color: #757575; border: 2px solid #9e9e9e; cursor: grab; }
+.order-icon.submitted:active { cursor: grabbing; }
+.order-icon.paid { background-color: #1976d2; border: 2px solid #63a4ff; cursor: grab; }
+.order-icon.paid:active { cursor: grabbing; }
+.order-icon.has-draft { background-color: #d32f2f !important; border: 2px solid #ff6659 !important; animation: blink 2s infinite; }
+.order-icon.active-preview { border: 3px solid #fff; transform: scale(1.1); box-shadow: 0 0 10px rgba(255,255,255,0.8); z-index: 10; }
+
+/* --- 側邊欄按鈕 --- */
+.side-btn { 
+    height: 80px; width: 100%; background: #ed7d31; color: white; border: none; border-radius: 6px; 
+    font-size: 18px; font-weight: bold; cursor: pointer; writing-mode: vertical-rl; text-orientation: upright; 
+    display: flex; align-items: center; justify-content: center; letter-spacing: 5px; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2); transition: all 0.2s;
+}
+.side-btn:active { transform: scale(0.95); }
+.side-btn.drag-over { background-color: #2196f3; color: white; border: 2px dashed #fff; transform: scale(1.05); }
+.side-btn-light { background: #f4b084; color: #333; }
+
+/* --- 通用彈窗與遮罩 --- */
+.bubble-overlay, .option-modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 100; }
+.option-modal-overlay { background: rgba(0,0,0,0.6); z-index: 400; justify-content: center; align-items: center; animation: fadeIn 0.2s; }
+
+/* 氣泡視窗 */
+.bubble-box { position: absolute; width: 340px; background: white; border-radius: 8px; box-shadow: 0 5px 20px rgba(0,0,0,0.4); overflow: hidden; animation: fadeIn 0.2s; }
+.bubble-header { background: #ed7d31; color: white; padding: 12px 15px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; font-size: 18px; }
+.btn-add-order { background: white; color: #ed7d31; border: none; padding: 5px 10px; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 14px; }
+.bubble-body { padding: 15px; max-height: 250px; overflow-y: auto; }
+.bubble-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; font-size: 14px; }
+.bubble-row.draft { color: #d32f2f; font-weight: bold; }
+.bubble-row.deleted span { text-decoration: line-through; color: #999; }
